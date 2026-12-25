@@ -1,0 +1,9 @@
+.github/**
+.vscode-test/**
+.gitignore
+test/**
+*.vsix
+package-lock.json
+node_modules/jsonc-parser/lib/esm/**
+**/*.map
+**/*.d.ts

@@ -1,0 +1,96 @@
+{
+  "name": "litmiq-mcp-security",
+  "displayName": "Litmiq MCP Security",
+  "description": "Security grades and risky-setting checks for the MCP servers in your VS Code, Cursor and Claude config files.",
+  "version": "0.1.0",
+  "publisher": "litmiq",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "homepage": "https://litmiq.com/integrations/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/litmiq/vscode-litmiq.git"
+  },
+  "bugs": {
+    "url": "https://github.com/litmiq/vscode-litmiq/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model context protocol",
+    "security",
+    "cursor",
+    "claude"
+  ],
+  "pricing": "Free",
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "workspaceContains:**/{mcp.json,.mcp.json,claude_desktop_config.json,mcp_config.json}"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "The extension only reads config files. It never starts the servers in them."
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "litmiq.refresh",
+        "title": "Check MCP Servers Again",
+        "category": "Litmiq"
+      },
+      {
+        "command": "litmiq.showSummary",
+        "title": "Show MCP Server Summary",
+        "category": "Litmiq"
+      },
+      {
+        "command": "litmiq.openUserConfig",
+        "title": "Open an MCP Config on This Computer",
+        "category": "Litmiq"
+      }
+    ],
+    "configuration": {
+      "title": "Litmiq MCP Security",
+      "properties": {
+        "litmiq.gradeLookups": {
+          "type": "boolean",
+          "default": true,
+          "description": "Look up grades on litmiq.com. Only public GitHub repository names are sent. Turn off to run the local checks with no network access."
+        },
+        "litmiq.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show each server's grade above its entry."
+        },
+        "litmiq.diagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show risky settings in the Problems panel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/unit/*.test.js",
+    "test:vscode": "node test/integration/run.js",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1"
+  }
+}

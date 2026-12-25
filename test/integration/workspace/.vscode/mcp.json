@@ -1,0 +1,7 @@
+{
+  "servers": {
+    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] },
+    "files": { "command": "npx", "args": ["-y", "files-mcp@1.0.0", "/"], "env": { "FILES_PASSWORD": "not-a-real-password" } },
+    "remote": { "type": "http", "url": "http://mcp.example.com/mcp" }
+  }
+}
