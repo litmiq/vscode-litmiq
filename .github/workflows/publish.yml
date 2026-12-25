@@ -1,0 +1,29 @@
+name: Publish
+# Run by hand from a release tag, after the marketplace accounts are set up.
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        type: choice
+        options: [vscode-marketplace, open-vsx]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - if: inputs.registry == 'vscode-marketplace'
+        run: npx vsce publish --oidc
+      - if: inputs.registry == 'open-vsx'
+        run: npx --yes ovsx publish
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
