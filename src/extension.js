@@ -11,6 +11,7 @@ const DOCS = 'https://litmiq.com/integrations/';
 const DOC_ANCHOR = 'https://github.com/litmiq/vscode-litmiq#what-it-flags';
 
 function activate(context) {
+  require('./inventory').register(context, vscode);
   const client = new LitmiqClient({ version: context.extension.packageJSON.version });
   const diagnostics = vscode.languages.createDiagnosticCollection('litmiq');
   const status = vscode.window.createStatusBarItem('litmiq.status', vscode.StatusBarAlignment.Right, 90);
