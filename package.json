@@ -1,7 +1,7 @@
 {
   "name": "litmiq-mcp-security",
   "displayName": "Litmiq MCP Security",
-  "description": "Security grades and risky-setting checks for the MCP servers in your VS Code, Cursor and Claude config files.",
+  "description": "Litmiq grades and monitors MCP servers and AI agents for static security review signals, runtime tool-call policy, and dependency risk.",
   "version": "0.2.0",
   "publisher": "litmiq",
   "license": "MIT",
